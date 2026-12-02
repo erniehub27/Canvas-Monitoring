@@ -1,0 +1,83 @@
+{
+  "name": "usls-secure-exam-browser",
+  "version": "1.2.0",
+  "description": "USLS Secure Exam Browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac --arm64 --x64",
+    "test": "node test/run.js",
+    "dist:linux-test": "electron-builder --linux --dir",
+    "dist:linux": "electron-builder --linux dir --x64"
+  },
+  "keywords": [],
+  "author": "USLS LMS Technical Team",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "playwright-core": "^1.64.0"
+  },
+  "build": {
+    "appId": "ph.edu.usls.secureexam",
+    "productName": "USLS Secure Exam Browser",
+    "copyright": "USLS",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "ui/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "USLS Secure Exam Browser"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns"
+    },
+    "linux": {
+      "target": "dir"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usls/secure-exam-browser.git"
+  }
+}
